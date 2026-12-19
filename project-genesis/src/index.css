@@ -1,0 +1,225 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   Project Genesis — Enterprise Design Tokens
+   ============================================================ */
+:root {
+  /* Surfaces */
+  --background: 222 47% 5%;          /* deep navy canvas */
+  --foreground: 210 40% 98%;
+
+  --card: 222 42% 8%;                /* elevated surface */
+  --card-foreground: 210 40% 98%;
+
+  --popover: 222 42% 8%;
+  --popover-foreground: 210 40% 98%;
+
+  /* Borders & dividers */
+  --border: 217 30% 16%;
+  --input: 217 30% 16%;
+  --ring: 217 91% 60%;
+
+  /* Brand */
+  --primary: 217 91% 60%;            /* electric blue */
+  --primary-foreground: 0 0% 100%;
+
+  --secondary: 217 33% 14%;
+  --secondary-foreground: 210 40% 98%;
+
+  --muted: 217 33% 13%;
+  --muted-foreground: 215 20% 62%;
+
+  --accent: 217 33% 16%;
+  --accent-foreground: 210 40% 98%;
+
+  /* Semantic */
+  --success: 152 76% 45%;            /* emerald */
+  --success-foreground: 0 0% 100%;
+  --warning: 38 92% 55%;             /* amber */
+  --warning-foreground: 26 83% 14%;
+  --danger: 0 72% 58%;               /* red */
+  --danger-foreground: 0 0% 100%;
+
+  /* Shape */
+  --radius: 0.75rem;
+
+  /* Elevation */
+  --shadow-card: 0 1px 0 0 hsl(217 30% 22% / 0.35) inset,
+                 0 8px 24px -12px hsl(222 47% 2% / 0.9);
+  --shadow-pop: 0 20px 50px -20px hsl(222 47% 2% / 0.9);
+}
+
+/* ============================================================
+   Base
+   ============================================================ */
+* {
+  border-color: hsl(var(--border));
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Subtle ambient grid so the canvas doesn't feel flat */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    radial-gradient(1200px 600px at 15% -10%, hsl(217 91% 60% / 0.06), transparent 60%),
+    radial-gradient(900px 500px at 100% 0%, hsl(152 76% 45% / 0.04), transparent 55%);
+}
+
+#root {
+  position: relative;
+  z-index: 1;
+}
+
+/* Typography rhythm */
+h1, h2, h3, h4 {
+  letter-spacing: -0.015em;
+}
+
+/* ============================================================
+   Scrollbars
+   ============================================================ */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(217 30% 20%);
+  border-radius: 999px;
+  border: 2px solid hsl(var(--background));
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(217 30% 28%);
+}
+
+/* ============================================================
+   Focus visibility
+   ============================================================ */
+:focus-visible {
+  outline: 2px solid hsl(var(--ring) / 0.7);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* ============================================================
+   Component utilities
+   ============================================================ */
+@layer components {
+  /* Standard enterprise card */
+  .genesis-card {
+    @apply rounded-xl border border-border bg-card p-5;
+    box-shadow: var(--shadow-card);
+  }
+
+  .genesis-card-hover {
+    @apply genesis-card transition-colors;
+  }
+  .genesis-card-hover:hover {
+    border-color: hsl(217 33% 26%);
+    background-color: hsl(222 42% 9%);
+  }
+
+  /* Section heading */
+  .genesis-section-title {
+    @apply text-sm font-semibold tracking-tight text-foreground;
+  }
+
+  /* Muted label */
+  .genesis-label {
+    @apply text-[11px] font-medium uppercase tracking-wider text-muted-foreground;
+  }
+    /* Auto-upgrade the common card pattern used across pages */
+  .rounded-xl.border.border-border.bg-card {
+    box-shadow: var(--shadow-card);
+  }
+
+  /* Primary button */
+  .genesis-btn-primary {
+    @apply inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2.5
+           text-sm font-semibold text-primary-foreground
+           transition-colors hover:bg-primary/90 disabled:opacity-60;
+    box-shadow: 0 1px 0 0 hsl(0 0% 100% / 0.12) inset,
+                0 8px 20px -10px hsl(217 91% 60% / 0.8);
+  }
+
+  /* Ghost / subtle button */
+  .genesis-btn-ghost {
+    @apply inline-flex items-center gap-2 rounded-lg border border-border
+           bg-transparent px-4 py-2.5 text-sm font-medium text-muted-foreground
+           transition-colors hover:bg-muted hover:text-foreground;
+  }
+
+  /* Inputs */
+  .genesis-input {
+    @apply w-full rounded-lg border border-border bg-muted/30 px-3 py-2.5
+           text-sm text-foreground placeholder:text-muted-foreground
+           outline-none transition-colors focus:border-primary/70;
+  }
+  .genesis-input:focus {
+    box-shadow: 0 0 0 3px hsl(var(--ring) / 0.15);
+  }
+
+  /* Table shell */
+  .genesis-table {
+    @apply w-full overflow-hidden rounded-xl border border-border bg-card text-sm;
+  }
+  .genesis-table thead tr {
+    @apply border-b border-border bg-muted/30 text-left text-[11px]
+           uppercase tracking-wider text-muted-foreground;
+  }
+  .genesis-table th,
+  .genesis-table td {
+    @apply px-4 py-3;
+  }
+  .genesis-table tbody tr {
+    @apply border-b border-border last:border-0 transition-colors;
+  }
+  .genesis-table tbody tr:hover {
+    background-color: hsl(217 33% 14% / 0.5);
+  }
+
+  /* Status pill base */
+  .genesis-pill {
+    @apply inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5
+           text-[11px] font-medium;
+  }
+}
+
+/* ============================================================
+   Utility: subtle divider glow
+   ============================================================ */
+@layer utilities {
+  .text-gradient-primary {
+    background: linear-gradient(90deg, hsl(217 91% 68%), hsl(199 89% 64%));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .ring-subtle {
+    box-shadow: 0 0 0 1px hsl(var(--border));
+  }
+}
